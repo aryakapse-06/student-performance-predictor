@@ -16,7 +16,11 @@ def read_number(prompt, maximum):
 
 
 def main():
-    model = joblib.load(Path(__file__).with_name("student_model.pk1"))
+    try:
+        model = joblib.load(Path(__file__).with_name("student_model.pk1"))
+    except FileNotFoundError:
+        raise SystemExit("Model missing. Run python train.py first.") from None
+
     print("Student Performance Predictor")
     student = {
         "study_hours": read_number("Study hours per day: ", 24),
