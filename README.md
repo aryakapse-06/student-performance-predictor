@@ -4,14 +4,14 @@ This Python command-line app uses a random forest to predict whether a student w
 
 ## Quick start
 
-Open a terminal in the project folder. These commands use Windows PowerShell and Python 3.
+Open a terminal in the project folder. These commands use Windows PowerShell and Python 3.9 (the tested version).
 
 ### 1. Set up the environment
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install pandas numpy matplotlib scikit-learn joblib
+python -m pip install -r requirements.txt
 ```
 
 On macOS or Linux, use `python3 -m venv .venv` and activate with `source .venv/bin/activate`.
@@ -34,20 +34,28 @@ Enter each number when prompted. Use the same scale as the training data and omi
 
 | Input | Meaning | Example |
 | --- | --- | ---: |
-| `study_hours` | Hours studied per day | 6 |
-| `attendance` | Attendance percentage | 85 |
-| `previous_marks` | Previous exam score | 75 |
+| `study_hours` | Hours studied per day (0 to 24) | 6 |
+| `attendance` | Attendance percentage (0 to 100) | 85 |
+| `previous_marks` | Previous exam score (0 to 100) | 75 |
 
 With the example inputs above, a model trained on the included dataset produced the following output.
 
 ```text
-prediction: student pass!
-Prediction confidence: 99.0 %
+Prediction: Pass
+Prediction confidence: 99.0%
 ```
 
 ## How the model works
 
 The `result` column in `text.csv` uses `1` for pass and `0` for fail. The training script splits the 20 records into 16 training examples and 4 test examples while preserving the proportion of each class. It trains a scikit-learn `RandomForestClassifier` with 100 trees. Both the split and the classifier use a random seed of 42 for reproducibility.
+
+## Tests
+
+Run the input validation and missing model tests from the project folder.
+
+~~~powershell
+python -m unittest -v
+~~~
 
 ## Limitations
 
