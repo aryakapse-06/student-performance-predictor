@@ -4,13 +4,24 @@ import joblib
 import pandas as pd
 
 
+def read_number(prompt, maximum):
+    while True:
+        try:
+            value = float(input(prompt))
+            if 0 <= value <= maximum:
+                return value
+        except ValueError:
+            pass
+        print(f"Enter a number between 0 and {maximum}.")
+
+
 def main():
     model = joblib.load(Path(__file__).with_name("student_model.pk1"))
     print("Student Performance Predictor")
     student = {
-        "study_hours": float(input("Study hours per day: ")),
-        "attendance": float(input("Attendance (%): ")),
-        "previous_marks": float(input("Previous marks: ")),
+        "study_hours": read_number("Study hours per day: ", 24),
+        "attendance": read_number("Attendance (%): ", 100),
+        "previous_marks": read_number("Previous marks (out of 100): ", 100),
     }
 
     probabilities = model.predict_proba(pd.DataFrame([student]))[0]
