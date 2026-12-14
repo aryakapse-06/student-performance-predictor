@@ -1,5 +1,7 @@
+from pathlib import Path
+
 import pandas as pd
-import numpy as np 
+
 import matplotlib.pyplot as plt
 import joblib
 
@@ -8,7 +10,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score,classification_report,confusion_matrix
 
 #Load dataset
-data = pd.read_csv("text.csv")
+data = pd.read_csv(Path(__file__).with_name("text.csv"))
 
 print("Dataset")
 print(data.head())
@@ -50,7 +52,7 @@ print("\n confusion_matrix:")
 print(cm)
 
 #Save trained model
-joblib.dump(model,"student_model.pk1")
+joblib.dump(model,Path(__file__).with_name("student_model.pk1"))
 
 print("\n Model saved successfully !")
 

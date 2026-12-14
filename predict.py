@@ -1,8 +1,10 @@
+from pathlib import Path
+
 import joblib
 import pandas as pd
 
 #Load train model
-model = joblib.load("student_model.pk1")
+model = joblib.load(Path(__file__).with_name("student_model.pk1"))
 
 print("Student perfomance prediction AI")
 
