@@ -11,7 +11,7 @@ from sklearn.metrics import accuracy_score,classification_report,confusion_matri
 data = pd.read_csv("text.csv")
 
 print("Dataset")
-print("data.head")
+print(data.head())
 
 #Separate features and target
 
@@ -47,12 +47,12 @@ print(classification_report(y_test,predictions,zero_division=0))
 
 cm = confusion_matrix(y_test,predictions)
 print("\n confusion_matrix:")
-print("cm")
+print(cm)
 
 #Save trained model
 joblib.dump(model,"student_model.pk1")
 
-print("\n Model saved succefully !")
+print("\n Model saved successfully !")
 
 #Feature importance
 importance = model.feature_importances_
